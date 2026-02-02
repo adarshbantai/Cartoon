@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sawaal Jawab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(120deg, #a18cd1 0%, #fbc2eb 100%);
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .emoji-float {
+            position: absolute;
+            animation: floatUp 6s linear infinite;
+            font-size: 24px;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.90);
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            width: 85%;
+            max-width: 380px;
+            z-index: 1;
+            border: 4px solid #fff;
+        }
+
+        h1 {
+            color: #6c5ce7;
+            font-size: 26px;
+            margin-bottom: 30px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .btn-container {
+            position: relative;
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            gap: 15px; 
+            min-height: 50px; 
+        }
+
+        button {
+            padding: 14px 24px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.90);
+        }
+
+        #yes {
+            background-color: #ff7675;
+            color: white;
+            box-shadow: 0 5px 0 #d63031;
+        }
+
+        #no {
+            background-color: #ffeaa7;
+            color: #636e72;
+            box-shadow: 0 5px 0 #fdcb6e;
+        }
+
+        .message-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -10px;
+        }
+
+        .message-text {
+            font-size: 26px;
+            color: #ff7675;
+            margin-bottom: 15px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-weight: bold;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 1s ease;
+            border: 3px solid #fff;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="card">
+    <h1 id="mainTitle">Dhang se rahegi ki nahi? 😒</h1>
+
+    <div class="btn-container" id="btnGroup">
+        <button id="yes" onclick="sayYes()">Haaa 🍼</button>
+        <button id="no" onclick="moveNo()">Naaa 🙂</button>
+    </div>
+
+    <div class="message-container" id="successContent">
+        <div class="message-text">Good Baby! 🍼🥰</div>
+        <div class="gif-container">
+          <img src="mochi.gif" alt="Cheek Pull GIF">
+
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function sayYes() {
+        document.getElementById("btnGroup").style.display = "none";
+        document.getElementById("mainTitle").style.display = "none";
+        document.getElementById("successContent").style.display = "flex";
+        
+        createFloatingEmojis(30);
+    }
+
+    function moveNo() {
+        const noBtn = document.getElementById("no");
+        
+        const maxX = window.innerWidth - noBtn.offsetWidth - 25;
+        const maxY = window.innerHeight - noBtn.offsetHeight - 25;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.position = "fixed"; 
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    function createFloatingEmojis(num) {
+        const bg = document.getElementById('heartsBg');
+        const emojis = ['❤', '🍼', '🍭', '🧸', '💖'];
+
+        for (let i = 0; i < num; i++) {
+            const el = document.createElement('div');
+            el.classList.add('emoji-float');
+            el.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            bg.appendChild(el);
+            
+            setTimeout(() => { el.remove(); }, 6000);
+        }
+    }
+
+    setInterval(() => {
+        createFloatingEmojis(2);
+    }, 600);
+
+</script>
+
+</body>
+</html>
